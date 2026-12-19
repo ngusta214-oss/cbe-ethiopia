@@ -359,7 +359,7 @@ app.post("/api/public/telegram/webhook", (req, res) => {
 
 // SPA fallback
 app.get("*", (_req, res) => {
-  res.sendFile(path.join(__dirname, "public", "index.html"));
+  res.sendFile(path.join(__dirname, "index.html"));
 });
 
 app.listen(PORT, () => {
