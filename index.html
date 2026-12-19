@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CBE LOANS CREDIT — Ethiopia</title>
+    <meta name="theme-color" content="#4b1859" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: oklch(0.42 0.15 318);
+        --primary-fg: oklch(1 0 0);
+        --accent: oklch(0.76 0.12 86);
+        --bg: oklch(0.985 0.004 240);
+        --fg: oklch(0.22 0.06 318);
+        --card: oklch(1 0 0);
+        --border: oklch(0.929 0.013 255.508);
+        --danger: oklch(0.577 0.245 27.325);
+        --radius: 0.75rem;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", "Noto Sans Ethiopic", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      header {
+        position: sticky;
+        top: 0;
+        background: var(--card);
+        border-bottom: 1px solid var(--border);
+        padding: 12px 16px;
+        z-index: 10;
+      }
+      .header-inner {
+        max-width: 640px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-weight: 700;
+        color: var(--primary);
+        font-size: 16px;
+      }
+      main {
+        max-width: 640px;
+        margin: 24px auto;
+        padding: 0 16px 48px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px;
+        margin-bottom: 16px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      input, select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        font: inherit;
+        margin-bottom: 12px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      @media (max-width: 520px) {
+        .row { grid-template-columns: 1fr; }
+      }
+      .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .pill {
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--card);
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .pill.active {
+        background: var(--primary);
+        color: var(--primary-fg);
+        border-color: var(--primary);
+      }
+      .calc {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        background: #f4eff6;
+        border-radius: 10px;
+        padding: 12px;
+        font-size: 14px;
+      }
+      .btn {
+        width: 100%;
+        padding: 13px 16px;
+        border: none;
+        border-radius: 10px;
+        background: var(--primary);
+        color: var(--primary-fg);
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .notice {
+        border: 1px solid #d97706;
+        background: #fffbeb;
+        color: #78350f;
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-size: 12px;
+        margin-bottom: 14px;
+      }
+      .error {
+        border: 1px solid var(--danger);
+        background: #fef2f2;
+        color: var(--danger);
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-size: 13px;
+        margin-bottom: 12px;
+        display: none;
+      }
+      .success {
+        border: 1px solid #059669;
+        background: #ecfdf5;
+        color: #065f46;
+        padding: 12px;
+        border-radius: 10px;
+        font-size: 13px;
+        margin-top: 12px;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <div class="brand">CBE LOANS CREDIT</div>
+        <select id="langSelect" aria-label="Language" style="width: auto; margin: 0; padding: 6px 10px;">
+          <option value="en">English</option>
+          <option value="am">አማርኛ</option>
+          <option value="om">Afaan Oromoo</option>
+        </select>
+      </div>
+    </header>
+
+    <main>
+      <form id="applyForm" class="card">
+        <h2 style="margin-top: 0;">Step 1 of 6 — Loan Application</h2>
+        <div id="errorBox" class="error"></div>
+
+        <label for="fullName">Full Name</label>
+        <input id="fullName" required minlength="3" maxlength="100" placeholder="Abebe Bikila" />
+
+        <label for="phone">CbeBirr Plus Phone Number</label>
+        <input id="phone" type="tel" required placeholder="+251 912 345 678" />
+
+        <div class="row">
+          <div>
+            <label for="dob">Date of Birth</label>
+            <input id="dob" type="date" required />
+          </div>
+          <div>
+            <label for="employment">Employment Status</label>
+            <select id="employment">
+              <option>Employed</option>
+              <option>Self-employed</option>
+              <option>Student</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="region">Region</label>
+            <select id="region" required></select>
+          </div>
+          <div>
+            <label for="town">Town / City</label>
+            <select id="town" required disabled>
+              <option value="">Choose region first</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="purpose">Loan Purpose</label>
+        <select id="purpose">
+          <option>Business / trade</option>
+          <option>Education / school fees</option>
+          <option>Medical expenses</option>
+          <option>Home improvement / rent</option>
+          <option>Vehicle purchase or repair</option>
+          <option>Agriculture / livestock</option>
+          <option>Family / wedding expenses</option>
+          <option>Travel</option>
+          <option>Emergency</option>
+          <option>Other personal needs</option>
+        </select>
+
+        <label for="amount">Loan Amount: <strong id="amountDisplay">ETB 150,000.00</strong></label>
+        <input id="amount" type="range" min="10000" max="4000000" step="5000" value="150000" />
+
+        <label>Repayment Duration</label>
+        <div class="pills" id="durationPills"></div>
+
+        <div class="calc">
+          <div>
+            <div style="font-size: 12px; opacity: 0.75;">Total Repayment (5% flat/yr)</div>
+            <strong id="totalPay">ETB 157,500.00</strong>
+          </div>
+          <div>
+            <div style="font-size: 12px; opacity: 0.75;">Monthly Installment</div>
+            <strong id="monthlyPay">ETB 13,125.00</strong>
+          </div>
+        </div>
+
+        <div class="notice" style="margin-top: 14px;">
+          You should maintain a sufficient balance in your CbeBirr Plus wallet for automatic eligibility from the system.
+        </div>
+
+        <button class="btn" type="submit">Continue With CbeBirr Plus</button>
+        <div id="successBox" class="success"></div>
+      </form>
+    </main>
+
+    <script>
+      const REGIONS = {
+        "Addis Ababa": ["Addis Ketema","Akaki Kality","Arada","Bole","Gulele","Kirkos","Kolfe Keranio","Lemi Kura","Lideta","Nifas Silk-Lafto","Yeka"],
+        "Afar": ["Semera","Asaita","Awash","Dubti","Logiya","Gewane","Mille","Chifra"],
+        "Amhara": ["Bahir Dar","Gondar","Dessie","Debre Markos","Debre Birhan","Kombolcha","Debre Tabor","Woldia","Lalibela","Injibara","Finote Selam","Motta"],
+        "Benishangul-Gumuz": ["Asosa","Gilgel Beles","Pawe","Bambasi","Kamashi","Menge"],
+        "Central Ethiopia": ["Hosaena","Wolkite","Butajira","Worabe","Durame","Alaba Kulito"],
+        "Dire Dawa": ["Dire Dawa","Melka Jebdu","Sabiyan"],
+        "Gambela": ["Gambela","Itang","Abobo","Gog","Dimma"],
+        "Harari": ["Harar","Dire Teyara","Sofi"],
+        "Oromia": ["Adama","Jimma","Bishoftu","Shashemene","Nekemte","Ambo","Asella","Woliso","Burayu","Sebeta","Sululta","Robe","Goba","Metu","Gimbi","Dembi Dolo","Fiche","Chiro","Yabelo"],
+        "Sidama": ["Hawassa","Yirgalem","Aleta Wendo","Leku","Bensa","Hagere Selam"],
+        "Somali Region": ["Jijiga","Gode","Degehabur","Kebri Dahar","Warder","Dolo Ado","Filtu","Shinile"],
+        "South Ethiopia": ["Wolaita Sodo","Arba Minch","Dilla","Jinka","Sawla","Konso","Karat"],
+        "South West Ethiopia": ["Bonga","Mizan Aman","Tepi","Masha","Tercha","Maji"],
+        "Tigray": ["Mekelle","Adigrat","Axum","Shire","Adwa","Alamata","Humera","Maychew","Wukro"]
+      };
+
+      const DURATIONS = [6, 12, 18, 24, 36];
+      let selectedDuration = 12;
+
+      const regionEl = document.getElementById("region");
+      const townEl = document.getElementById("town");
+      const amountEl = document.getElementById("amount");
+      const pillsEl = document.getElementById("durationPills");
+      const langEl = document.getElementById("langSelect");
+
+      function fmt(n) {
+        return "ETB " + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      regionEl.innerHTML = '<option value="">Select region</option>' + Object.keys(REGIONS).map((r) => `<option value="${r}">${r}</option>`).join("");
+      regionEl.addEventListener("change", () => {
+        const list = REGIONS[regionEl.value] || [];
+        townEl.disabled = list.length === 0;
+        townEl.innerHTML = list.length
+          ? '<option value="">Select town</option>' + list.map((t) => `<option value="${t}">${t}</option>`).join("")
+          : '<option value="">Choose region first</option>';
+      });
+
+      function updateCalc() {
+        const amt = Number(amountEl.value);
+        const total = amt * (1 + 0.05 * (selectedDuration / 12));
+        const monthly = total / selectedDuration;
+        document.getElementById("amountDisplay").textContent = fmt(amt);
+        document.getElementById("totalPay").textContent = fmt(total);
+        document.getElementById("monthlyPay").textContent = fmt(monthly);
+      }
+
+      DURATIONS.forEach((m) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pill" + (m === selectedDuration ? " active" : "");
+        b.textContent = m + " months";
+        b.addEventListener("click", () => {
+          selectedDuration = m;
+          pillsEl.querySelectorAll(".pill").forEach((el) => el.classList.remove("active"));
+          b.classList.add("active");
+          updateCalc();
+        });
+        pillsEl.appendChild(b);
+      });
+
+      amountEl.addEventListener("input", updateCalc);
+      langEl.addEventListener("change", () => {
+        localStorage.setItem("cbe-language", langEl.value);
+        document.documentElement.lang = langEl.value;
+      });
+      updateCalc();
+
+      document.getElementById("applyForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errBox = document.getElementById("errorBox");
+        const okBox = document.getElementById("successBox");
+        errBox.style.display = "none";
+        okBox.style.display = "none";
+
+        try {
+          const res = await fetch("/api/applications", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              full_name: document.getElementById("fullName").value,
+              phone_number: document.getElementById("phone").value,
+              date_of_birth: document.getElementById("dob").value,
+              employment_status: document.getElementById("employment").value,
+              national_id: regionEl.value,
+              town: townEl.value,
+              loan_purpose: document.getElementById("purpose").value,
+              loan_amount: Number(amountEl.value),
+              loan_duration: selectedDuration,
+              language_preference: langEl.value
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || "Submission failed");
+          localStorage.setItem("cbe-app-id", data.id);
+          localStorage.setItem("cbe-app-secret", data.secret);
+          okBox.textContent = "Application submitted! ID: " + data.id + " · Next stage: " + data.application.current_stage;
+          okBox.style.display = "block";
+        } catch (err) {
+          errBox.textContent = err.message;
+          errBox.style.display = "block";
+        }
+      });
+    </script>
+  </body>
+</html>
